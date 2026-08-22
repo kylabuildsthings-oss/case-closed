@@ -82,10 +82,10 @@ img.pixel {
   position: absolute;
   top: 50%;
   left: 50%;
-  transform: translate(-50%, calc(-50% - 1.6rem));
-  width: min(86vw, 80vh);
-  height: auto;
-  max-height: 80vh;
+  transform: translate(-50%, calc(-50% - 1.7rem));
+  width: auto;
+  height: min(86dvh, calc(100dvh - 6.2rem));
+  max-width: 92vw;
   object-fit: contain;
   object-position: center;
 }
@@ -653,13 +653,13 @@ img.pixel {
 
 @media (min-width: 1100px) {
   .title-art {
-    width: min(70vw, 64vh);
-    max-height: 64vh;
-    transform: translate(-50%, calc(-50% - 2.8rem));
+    height: min(88dvh, calc(100dvh - 7.4rem));
+    max-width: 80vw;
+    transform: translate(-50%, calc(-50% - 2.2rem));
   }
 
   .title-copy {
-    bottom: 4.6vh;
+    bottom: 3.6vh;
   }
 
   .title-stage .btn-play {
@@ -667,14 +667,6 @@ img.pixel {
     padding: 1.12rem 2.8rem 1.2rem;
     font-size: 1.32rem;
     letter-spacing: 0.22em;
-  }
-}
-
-@media (min-width: 1440px) {
-  .title-art {
-    width: min(62vw, 58vh);
-    max-height: 58vh;
-    transform: translate(-50%, calc(-50% - 3.2rem));
   }
 }
 
@@ -688,8 +680,9 @@ img.pixel {
   }
 
   .title-art {
-    width: min(92vw, 78vh);
-    max-height: 78vh;
+    width: auto;
+    height: min(82dvh, calc(100dvh - 5.4rem));
+    max-width: 94vw;
     transform: translate(-50%, calc(-50% - 1.1rem));
   }
 
