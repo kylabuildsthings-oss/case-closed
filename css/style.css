@@ -657,12 +657,12 @@ img.pixel {
     left: 50%;
     right: auto;
     bottom: auto;
-    width: min(100vw, 110dvh);
-    height: min(100vw, 110dvh);
+    width: min(100vw, 140dvh);
+    height: min(100vw, 140dvh);
     max-width: none;
-    transform: translate(-50%, calc(-50% - 1.4rem));
+    transform: translate(-50%, -50%);
     object-fit: contain;
-    object-position: center 46%;
+    object-position: center;
   }
 
   .title-copy {
