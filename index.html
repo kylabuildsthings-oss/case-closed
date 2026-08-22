@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CASE CLOSED</title>
+    <meta
+      name="description"
+      content="A gamified UK LLB revision tool. Identify case law from legal precedents."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=IM+Fell+English:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <!-- TITLE -->
+      <section id="screen-title" class="screen is-active" aria-label="Title">
+        <div class="title-stage">
+          <img
+            class="title-art"
+            src="assets/title-bg.jpg"
+            alt="CASE CLOSED — a study of law books, a gavel, and a parchment title scroll"
+          />
+          <div class="title-copy">
+            <button id="btn-play" class="btn-play" type="button">Play</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SUBJECTS -->
+      <section id="screen-subjects" class="screen" aria-label="Choose a subject" hidden>
+        <div class="scene scene--library">
+          <header class="topbar">
+            <button class="btn-text" id="btn-back-title" type="button">← Chambers</button>
+            <div class="topbar-title">
+              <span class="eyebrow">Select a subject</span>
+              <h1>The Library</h1>
+            </div>
+            <span class="topbar-spacer"></span>
+          </header>
+          <p class="lead">
+            Six shelves of authority. Choose a volume, then name the case from its precedent.
+          </p>
+          <div id="subject-grid" class="subject-grid"></div>
+        </div>
+      </section>
+
+      <!-- GAME -->
+      <section id="screen-game" class="screen" aria-label="Case" hidden>
+        <div class="scene scene--desk">
+          <header class="hud">
+            <div class="hud-block">
+              <span class="eyebrow" id="hud-subject">Tort Law</span>
+              <div class="progress-track" aria-hidden="true">
+                <div id="progress-fill" class="progress-fill"></div>
+              </div>
+              <span id="hud-progress" class="hud-meta">Question 1 of 10</span>
+            </div>
+            <div class="hud-score">
+              <img src="assets/fx-star.png" alt="" class="hud-star" />
+              <div>
+                <span class="eyebrow">Score</span>
+                <strong id="hud-score">0</strong>
+              </div>
+            </div>
+            <button class="btn-text" id="btn-quit-game" type="button">Leave</button>
+          </header>
+
+          <article class="case-card" id="case-card">
+            <img class="case-card-frame" src="assets/panel-scroll.png" alt="" />
+            <div class="case-card-inner">
+              <p class="eyebrow">The Precedent</p>
+              <p id="precedent-text" class="precedent-text"></p>
+            </div>
+          </article>
+
+          <div id="options" class="options" role="group" aria-label="Possible cases"></div>
+        </div>
+      </section>
+
+      <!-- RESULTS -->
+      <section id="screen-results" class="screen" aria-label="Results" hidden>
+        <div class="scene scene--results">
+          <div class="results-scroll">
+            <div class="scroll-inner">
+              <p class="eyebrow" id="results-subject">Tort Law</p>
+              <h1>Judgment</h1>
+              <p class="score-label">Score</p>
+              <p id="results-score" class="score-num">0</p>
+              <p id="results-accuracy" class="accuracy">Accuracy 0%</p>
+              <p id="results-high" class="high-score">High score: 0</p>
+              <p id="results-blurb" class="results-blurb"></p>
+              <div class="results-actions">
+                <button id="btn-again" class="btn-play" type="button">Play again</button>
+                <button id="btn-change" class="btn-ink" type="button">Change subject</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- FEEDBACK MODAL -->
+    <div id="feedback" class="feedback" hidden>
+      <div class="feedback-panel" role="dialog" aria-modal="true" aria-labelledby="feedback-title">
+        <div class="scroll-inner">
+          <p class="eyebrow" id="feedback-kicker">Ruling</p>
+          <h2 id="feedback-title">Correct</h2>
+          <p id="feedback-case" class="feedback-case"></p>
+          <p id="feedback-fact" class="feedback-fact"></p>
+          <button id="btn-next" class="btn-play" type="button">Continue</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/cases.js"></script>
+    <script src="js/game.js"></script>
+  </body>
+</html>
