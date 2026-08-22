@@ -80,20 +80,21 @@ img.pixel {
 
 .title-art {
   position: absolute;
-  top: 46%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: min(72vw, 78vh);
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 5.25rem;
+  width: 100%;
   height: auto;
-  max-height: 78vh;
   object-fit: contain;
+  object-position: center;
 }
 
 .title-copy {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 5.5vh;
+  bottom: 2.2vh;
   z-index: 2;
   display: flex;
   flex-direction: column;
@@ -176,6 +177,17 @@ img.pixel {
     radial-gradient(ellipse at 50% 28%, #3a2416 0%, #1a120c 55%, #120c08 100%);
 }
 
+.scene--library {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  min-height: 100dvh;
+  overflow: auto;
+  padding: clamp(0.85rem, 2vh, 1.4rem) clamp(1rem, 3vw, 2rem) clamp(1.1rem, 2.6vh, 1.8rem);
+  background:
+    radial-gradient(ellipse at 50% 30%, #4a301c 0%, #24160e 48%, #120c08 100%);
+}
+
 .scene--desk {
   display: flex;
   flex-direction: column;
@@ -195,6 +207,13 @@ img.pixel {
   gap: 1rem;
   max-width: 980px;
   margin: 0 auto 1rem;
+}
+
+.scene--library .topbar {
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: min(1180px, 96vw);
+  margin-bottom: clamp(0.35rem, 1.2vh, 0.85rem);
 }
 
 .topbar-title h1,
@@ -222,14 +241,23 @@ img.pixel {
   font-size: 1.12rem;
 }
 
+.scene--library .lead {
+  flex: 0 0 auto;
+  width: 100%;
+  margin-bottom: clamp(0.7rem, 1.8vh, 1.25rem);
+}
+
 /* ---------- Subjects ---------- */
 
 .subject-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
-  max-width: 980px;
+  gap: clamp(0.85rem, 1.8vw, 1.4rem);
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: min(1180px, 96vw);
   margin: 0 auto;
+  min-height: 0;
 }
 
 .subject-card {
@@ -237,8 +265,11 @@ img.pixel {
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   gap: 0.45rem;
-  padding: 1.1rem 0.8rem 1.15rem;
+  height: 100%;
+  min-height: 0;
+  padding: clamp(1rem, 2.4vh, 1.85rem) 0.9rem;
   background: #2a1810;
   border: 2px solid #8a6a2a;
   color: inherit;
@@ -255,8 +286,8 @@ img.pixel {
 }
 
 .subject-card img {
-  width: 96px;
-  height: 96px;
+  width: clamp(88px, 14vh, 148px);
+  height: clamp(88px, 14vh, 148px);
   object-fit: contain;
   image-rendering: pixelated;
   image-rendering: crisp-edges;
@@ -266,7 +297,7 @@ img.pixel {
 .subject-card h2 {
   margin: 0.2rem 0 0;
   font-family: var(--font-display);
-  font-size: 1.05rem;
+  font-size: clamp(1.02rem, 1.6vw, 1.22rem);
   color: var(--gold-bright);
 }
 
@@ -588,6 +619,15 @@ img.pixel {
     grid-template-columns: 1fr 1fr;
   }
 
+  .scene--library {
+    height: auto;
+  }
+
+  .subject-card {
+    height: auto;
+    min-height: 11.5rem;
+  }
+
   .topbar-spacer {
     display: none;
   }
@@ -620,7 +660,19 @@ img.pixel {
     grid-template-columns: 1fr;
   }
 
+  .title-art {
+    bottom: 4.6rem;
+  }
+
   .title-copy {
-    bottom: 3.5vh;
+    bottom: 2vh;
+  }
+
+  .scene--library {
+    height: auto;
+  }
+
+  .subject-card {
+    height: auto;
   }
 }
