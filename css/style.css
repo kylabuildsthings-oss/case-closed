@@ -348,12 +348,12 @@ img.pixel {
   position: relative;
   flex: 1 1 auto;
   display: flex;
-  align-items: center;
+  align-items: stretch;
   justify-content: center;
-  max-width: 720px;
+  max-width: 920px;
   width: 100%;
-  margin: 0 auto 0.4rem;
-  min-height: 210px;
+  margin: 0.4rem auto 0.85rem;
+  min-height: min(42vh, 340px);
 }
 
 .case-card-frame {
@@ -363,9 +363,12 @@ img.pixel {
 .case-card-inner {
   position: relative;
   z-index: 1;
-  width: min(560px, 78%);
-  margin-top: 1.5rem;
-  padding: 1.1rem 1.35rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: min(920px, 100%);
+  margin: 0;
+  padding: 1.8rem 2rem 2rem;
   background: #f5e6c8;
   color: var(--ink);
   border: 2px solid #8a6a2a;
@@ -373,12 +376,13 @@ img.pixel {
 
 .case-card-inner .eyebrow {
   color: var(--brown);
+  font-size: 0.82rem;
 }
 
 .precedent-text {
-  margin: 0.55rem 0 0;
-  font-size: clamp(1.05rem, 2.1vw, 1.28rem);
-  line-height: 1.45;
+  margin: 0.7rem 0 0;
+  font-size: clamp(1.28rem, 2.6vw, 1.7rem);
+  line-height: 1.5;
 }
 
 /* ---------- Options ---------- */
@@ -387,7 +391,7 @@ img.pixel {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 0.75rem;
-  max-width: 860px;
+  max-width: 920px;
   width: 100%;
   margin: 0 auto;
 }
@@ -588,8 +592,13 @@ img.pixel {
     display: none;
   }
 
+  .case-card {
+    min-height: min(36vh, 280px);
+  }
+
   .case-card-inner {
-    margin: 1.2rem 1rem 0.8rem;
+    margin: 0;
+    padding: 1.4rem 1.25rem 1.5rem;
   }
 
   .results-scroll,
